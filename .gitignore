@@ -1,0 +1,20 @@
+# UiPath Studio local/temp folders
+.local/
+.tmp/
+
+# Build output and packages
+*.nupkg
+Output/
+
+# Logs
+*.log
+
+# Secrets - never commit
+.env
+*.pfx
+*credentials*
+Config.local.xlsx
+
+# Windows system files
+Thumbs.db
+desktop.ini
