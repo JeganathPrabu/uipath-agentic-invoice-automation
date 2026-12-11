@@ -1,0 +1,6 @@
+{
+  "Name": "UC1_InvoiceApproval",
+  "ProjectType": "Process",
+  "Description": "Invoice approval with Action Center: invoices over $5,000 go to a manager for approval",
+  "MainFile": "Main.xaml"
+}
