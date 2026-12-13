@@ -4,6 +4,7 @@
   "description": "Invoice approval with Action Center: invoices over $5,000 go to a manager for approval",
   "main": "Main.xaml",
   "dependencies": {
+    "UiPath.Excel.Activities": "[3.8.1]",
     "UiPath.FormActivityLibrary": "[2.0.8]",
     "UiPath.Persistence.Activities": "[1.13.0]",
     "UiPath.System.Activities": "[26.10.2]"
