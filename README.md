@@ -14,7 +14,7 @@ Each use case shows a different UiPath capability, and they all come together in
 
 | # | Use case | Main feature | Status |
 |---|---|---|---|
-| 1 | [Invoice Approval Request](UC1-ActionCenter-InvoiceApproval) | Action Center | Planned |
+| 1 | [Invoice Approval Request](UC1-ActionCenter-InvoiceApproval) | Action Center | ✅ Completed |
 | 2 | [Standard Invoice Data Extraction](UC2-DocumentUnderstanding-InvoiceExtraction) | Document Understanding | Planned |
 | 3 | [Vendor Contract Key-Terms Extraction](UC3-IXP-ContractTermsExtraction) | IXP (Generative Extraction) | Planned |
 | 4 | [Invoice Exception Agent](UC4-AgentBuilder-InvoiceExceptionAgent) | Agent Builder | Planned |
@@ -26,4 +26,4 @@ Each use case shows a different UiPath capability, and they all come together in
 - No credentials, API keys or tenant URLs are stored here; Orchestrator Credential Assets are used instead.
 
 ## Author
-JeganathPrabu – Senior RPA Developer (UiPath)
+Jeganath Prabu – Senior RPA Developer (UiPath)
