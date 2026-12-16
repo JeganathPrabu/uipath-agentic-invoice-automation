@@ -105,7 +105,7 @@
       <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="986,2064" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="733,4212" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="strDecision" />
       <Variable x:TypeArguments="x:String" Name="strApproverEmail" />
@@ -114,11 +114,7 @@
       <Variable x:TypeArguments="x:String" Name="strInvoiceSheetName" />
       <Variable x:TypeArguments="x:Double" Name="dblAmount" />
       <Variable x:TypeArguments="x:String" Name="strInvoiceID" />
-      <Variable x:TypeArguments="x:Int32" Name="intRowIndex">
-        <Variable.Default>
-          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
-        </Variable.Default>
-      </Variable>
+      <Variable x:TypeArguments="x:Int32" Default="[0]" Name="intRowIndex" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtInvoices" />
       <Variable x:TypeArguments="x:String" Name="strFilePath" />
       <Variable x:TypeArguments="upaf:FormTaskData" Name="objFormTask" />
@@ -156,10 +152,10 @@
         </ui:GetRobotAsset.Value>
       </ui:GetRobotAsset>
     </Sequence>
-    <Sequence DisplayName="Create Output File" sap:VirtualizedContainerService.HintSize="686,57" sap2010:WorkflowViewState.IdRef="Sequence_8">
+    <Sequence DisplayName="Create Output File" sap:VirtualizedContainerService.HintSize="686,605" sap2010:WorkflowViewState.IdRef="Sequence_8">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
@@ -175,9 +171,9 @@
       <ui:CopyFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[strOutputFilePath]" DisplayName="Copy File" sap:VirtualizedContainerService.HintSize="616,215" sap2010:WorkflowViewState.IdRef="CopyFile_1" Overwrite="True" Path="[strFilePath]" />
     </Sequence>
     <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dtInvoices]" DisplayName="Read Range Workbook" sap:VirtualizedContainerService.HintSize="686,227" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[strInvoiceSheetName]" WorkbookPath="[strFilePath]" />
-    <ui:InterruptibleWhile CurrentIndex="[intRowIndex]" DisplayName="While" sap:VirtualizedContainerService.HintSize="686,1700" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+    <ui:InterruptibleWhile Condition="[intRowIndex &lt; dtInvoices.RowCount]" CurrentIndex="[intRowIndex]" DisplayName="While" sap:VirtualizedContainerService.HintSize="686,3300" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="684,1578" sap2010:WorkflowViewState.IdRef="Sequence_2">
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="684,3178" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -213,7 +209,7 @@
               </scg:List>
             </ui:MultipleAssign.AssignOperations>
           </ui:MultipleAssign>
-          <If Condition="[dblAmount &gt; 5000]" sap:VirtualizedContainerService.HintSize="650,221" sap2010:WorkflowViewState.IdRef="If_1">
+          <If Condition="[dblAmount &gt; 5000]" sap:VirtualizedContainerService.HintSize="650,1821" sap2010:WorkflowViewState.IdRef="If_1">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -221,15 +217,18 @@
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512,1625" sap2010:WorkflowViewState.IdRef="Sequence_3">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="478,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[strInvoiceID + &quot; | Amount : &quot; + dblAmount.ToString + &quot; | Needs manager approval&quot;]" />
-                <upaf:CreateFormTask AssignmentCriteria="{x:Reference __ReferenceID0}" AutoCompleteOutcome="{x:Null}" BucketFolderPath="{x:Null}" BucketName="{x:Null}" BulkFormLayout="{x:Null}" DynamicFormPath="{x:Null}" Group="{x:Null}" Labels="{x:Null}" ReassignGroup="{x:Null}" ReassignUser="{x:Null}" TimeoutMs="{x:Null}" TimerDuration="{x:Null}" UserNameOrEmail="{x:Null}" BulkFormLayoutGuid="77e577fb-8437-4e9d-b121-f111765e1428" DisplayName="Create Form Task" EnableBulkEdit="False" EnableDynamicForms="False" EnableV2="True" EndCriteria="TaskCompleted" ExternalTag="[strInvoiceID]" FormLayout="%[{&quot;label&quot;:&quot;InvoiceID&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;InvoiceID&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true},{&quot;label&quot;:&quot;VendorName&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;VendorName&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true},{&quot;label&quot;:&quot;Amount&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;delimiter&quot;:false,&quot;requireDecimal&quot;:false,&quot;key&quot;:&quot;Amount&quot;,&quot;type&quot;:&quot;number&quot;,&quot;input&quot;:true},{&quot;label&quot;:&quot;Manager comments&quot;,&quot;tableView&quot;:true,&quot;key&quot;:&quot;Comments&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true},{&quot;columns&quot;:[{&quot;components&quot;:[{&quot;label&quot;:&quot;Approve&quot;,&quot;theme&quot;:&quot;success&quot;,&quot;tableView&quot;:false,&quot;key&quot;:&quot;approve&quot;,&quot;custom&quot;:&quot;instance.emit('executeDoBlock', instance.component);&quot;,&quot;input&quot;:true,&quot;type&quot;:&quot;button&quot;,&quot;isResetData&quot;:false,&quot;hideOnChildrenHidden&quot;:false}],&quot;offset&quot;:0,&quot;push&quot;:0,&quot;pull&quot;:0,&quot;size&quot;:&quot;xs&quot;,&quot;width&quot;:2},{&quot;components&quot;:[{&quot;label&quot;:&quot;Reject&quot;,&quot;theme&quot;:&quot;danger&quot;,&quot;tableView&quot;:false,&quot;key&quot;:&quot;reject&quot;,&quot;custom&quot;:&quot;instance.emit('executeDoBlock', instance.component);&quot;,&quot;input&quot;:true,&quot;type&quot;:&quot;button&quot;,&quot;isResetData&quot;:false,&quot;hideOnChildrenHidden&quot;:false}],&quot;width&quot;:2,&quot;offset&quot;:0,&quot;push&quot;:0,&quot;pull&quot;:0,&quot;size&quot;:&quot;xs&quot;}],&quot;key&quot;:&quot;columns&quot;,&quot;type&quot;:&quot;columns&quot;,&quot;input&quot;:false,&quot;tableView&quot;:false,&quot;label&quot;:&quot;Columns&quot;}]" FormLayoutGuid="91cba187-8aeb-4944-bd4d-b2c149e35f77" GenerateInputFields="True" sap:VirtualizedContainerService.HintSize="478,343" sap2010:WorkflowViewState.IdRef="CreateFormTask_1" Outcome="Notify" StartCriteria="TaskCreated" TaskCatalog="UC1_InvoiceApproval" TaskOutput="[objFormTask]" TaskPriority="Medium" TaskTimerEnabled="False" TaskTitle="[&quot;Invoice approval: &quot; + strInvoiceID + &quot; | $&quot; + dblAmount.ToString]">
+                <upaf:CreateFormTask AutoCompleteOutcome="{x:Null}" BucketFolderPath="{x:Null}" BucketName="{x:Null}" BulkFormLayout="{x:Null}" DynamicFormPath="{x:Null}" Group="{x:Null}" Labels="{x:Null}" ReassignGroup="{x:Null}" ReassignUser="{x:Null}" TimeoutMs="{x:Null}" TimerDuration="{x:Null}" UserNameOrEmail="{x:Null}" BulkFormLayoutGuid="77e577fb-8437-4e9d-b121-f111765e1428" DisplayName="Create Form Task" EnableBulkEdit="False" EnableDynamicForms="False" EnableV2="True" EndCriteria="TaskCompleted" ExternalTag="[strInvoiceID]" FormLayout="%[{&quot;label&quot;:&quot;InvoiceID&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;InvoiceID&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true},{&quot;label&quot;:&quot;VendorName&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;key&quot;:&quot;VendorName&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true},{&quot;label&quot;:&quot;Amount&quot;,&quot;disabled&quot;:true,&quot;tableView&quot;:true,&quot;delimiter&quot;:false,&quot;requireDecimal&quot;:false,&quot;key&quot;:&quot;Amount&quot;,&quot;type&quot;:&quot;number&quot;,&quot;input&quot;:true},{&quot;label&quot;:&quot;Manager comments&quot;,&quot;tableView&quot;:true,&quot;key&quot;:&quot;Comments&quot;,&quot;type&quot;:&quot;textfield&quot;,&quot;input&quot;:true},{&quot;columns&quot;:[{&quot;components&quot;:[{&quot;label&quot;:&quot;Approve&quot;,&quot;theme&quot;:&quot;success&quot;,&quot;tableView&quot;:false,&quot;key&quot;:&quot;approve&quot;,&quot;custom&quot;:&quot;instance.emit('executeDoBlock', instance.component);&quot;,&quot;input&quot;:true,&quot;type&quot;:&quot;button&quot;,&quot;isResetData&quot;:false,&quot;hideOnChildrenHidden&quot;:false}],&quot;offset&quot;:0,&quot;push&quot;:0,&quot;pull&quot;:0,&quot;size&quot;:&quot;xs&quot;,&quot;width&quot;:2},{&quot;components&quot;:[{&quot;label&quot;:&quot;Reject&quot;,&quot;theme&quot;:&quot;danger&quot;,&quot;tableView&quot;:false,&quot;key&quot;:&quot;reject&quot;,&quot;custom&quot;:&quot;instance.emit('executeDoBlock', instance.component);&quot;,&quot;input&quot;:true,&quot;type&quot;:&quot;button&quot;,&quot;isResetData&quot;:false,&quot;hideOnChildrenHidden&quot;:false}],&quot;width&quot;:2,&quot;offset&quot;:0,&quot;push&quot;:0,&quot;pull&quot;:0,&quot;size&quot;:&quot;xs&quot;}],&quot;key&quot;:&quot;columns&quot;,&quot;type&quot;:&quot;columns&quot;,&quot;input&quot;:false,&quot;tableView&quot;:false,&quot;label&quot;:&quot;Columns&quot;}]" FormLayoutGuid="91cba187-8aeb-4944-bd4d-b2c149e35f77" GenerateInputFields="True" sap:VirtualizedContainerService.HintSize="478,343" sap2010:WorkflowViewState.IdRef="CreateFormTask_1" Outcome="Notify" StartCriteria="TaskCreated" TaskCatalog="UC1_InvoiceApproval" TaskOutput="[objFormTask]" TaskPriority="Medium" TaskTimerEnabled="False" TaskTitle="[&quot;Invoice approval: &quot; + strInvoiceID + &quot; | $&quot; + dblAmount.ToString]">
+                  <upaf:CreateFormTask.AssignmentCriteria>
+                    <upat:Criteria Description="SingleUserDescription" Id="SingleUser" Name="Activity_AssignTasks_AssignmentCriteria_SingleUserName" />
+                  </upaf:CreateFormTask.AssignmentCriteria>
                   <upaf:CreateFormTask.FormData>
                     <InArgument x:TypeArguments="x:String" x:Key="InvoiceID">[strInvoiceID]</InArgument>
                     <InArgument x:TypeArguments="x:String" x:Key="VendorName">[strVendorName]</InArgument>
@@ -240,7 +239,7 @@
                     <upat:Criteria x:Name="__ReferenceID0" Description="SingleUserDescription" Id="SingleUser" Name="Activity_AssignTasks_AssignmentCriteria_SingleUserName" />
                   </upaf:CreateFormTask.ReassignCriteria>
                 </upaf:CreateFormTask>
-                <upat:AssignTasks AssignmentCriteria="{x:Reference __ReferenceID0}" ContinueOnError="{x:Null}" DisplayName="Assign Tasks" EnableMultipleAssignments="False" FailedTaskAssignments="[lstFailedAssignments]" FolderPath="{x:Null}" Group="{x:Null}" sap:VirtualizedContainerService.HintSize="478,438" sap2010:WorkflowViewState.IdRef="AssignTasks_1" MigrateV144="False" TaskAssignmentType="[UiPath.Persistence.Activities.Model.Task.TaskAssignmentType.Assign]" TaskId="[objFormTask.Id.Value]" TaskUserAssignments="{x:Null}" TimeoutMs="{x:Null}" UserId="{x:Null}" UserNameOrEmail="[strApproverEmail]" />
+                <upat:AssignTasks AssignmentCriteria="{x:Reference __ReferenceID0}" Group="{x:Null}" TaskUserAssignments="{x:Null}" TimeoutMs="{x:Null}" UserId="{x:Null}" DisplayName="Assign Tasks" EnableMultipleAssignments="False" FailedTaskAssignments="[lstFailedAssignments]" sap:VirtualizedContainerService.HintSize="478,438" sap2010:WorkflowViewState.IdRef="AssignTasks_1" MigrateV144="False" TaskAssignmentType="[UiPath.Persistence.Activities.Model.Task.TaskAssignmentType.Assign]" TaskId="[objFormTask.Id.Value]" UserNameOrEmail="[strApproverEmail]" />
                 <If Condition="[lstFailedAssignments IsNot Nothing AndAlso lstFailedAssignments.Count &gt; 0]" DisplayName="If - check for Failed Assignments" sap:VirtualizedContainerService.HintSize="478,57" sap2010:WorkflowViewState.IdRef="If_2">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -305,7 +304,7 @@
               </Sequence>
             </If.Then>
             <If.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512,25" sap2010:WorkflowViewState.IdRef="Sequence_4">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -366,9 +365,6 @@
           </Assign>
         </Sequence>
       </ui:InterruptibleWhile.Body>
-      <ui:InterruptibleWhile.Condition>
-        <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="intRowIndex &lt; dtInvoices.RowCount" />
-      </ui:InterruptibleWhile.Condition>
     </ui:InterruptibleWhile>
   </Sequence>
 </Activity>

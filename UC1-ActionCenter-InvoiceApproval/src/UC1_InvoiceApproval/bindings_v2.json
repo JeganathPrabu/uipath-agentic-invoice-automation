@@ -1,0 +1,65 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "activityDisplayName": "Get Asset - Invoice FilePath",
+      "activityId": "GetRobotAsset_1",
+      "resource": "asset",
+      "key": "Shared.UC1_InvoiceFilePath",
+      "id": "assetShared.UC1_InvoiceFilePathSharedFalseUC1_InvoiceFilePathFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "Shared",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "UC1_InvoiceFilePath",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Get Asset - Invoice Sheet Name",
+      "activityId": "GetRobotAsset_2",
+      "resource": "asset",
+      "key": "Shared.UC1_InvoiceSheetName",
+      "id": "assetShared.UC1_InvoiceSheetNameSharedFalseUC1_InvoiceSheetNameFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "Shared",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "UC1_InvoiceSheetName",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Get Asset",
+      "activityId": "GetRobotAsset_3",
+      "resource": "asset",
+      "key": "Shared.UC1_ApproverEmail",
+      "id": "assetShared.UC1_ApproverEmailSharedFalseUC1_ApproverEmailFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "Shared",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "UC1_ApproverEmail",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    }
+  ]
+}
