@@ -1,0 +1,7 @@
+FileName,DocumentType,Vendor,InvoiceNumber,InvoiceDate,Total
+doc_01.pdf,Invoice,Northfern Office Supply,INV-3001,2026-12-01,547.84
+doc_02.pdf,Invoice,Calderbrook IT Services,INV-3002,2026-12-03,38300.65
+doc_03.pdf,Invoice,Tessaro Freight Lines,INV-3003,2026-12-04,5267.08
+doc_04.pdf,Invoice,Pinehollow Janitorial,INV-3004,2026-12-07,2969.25
+doc_05.pdf,Invoice,Quillmark Printing,INV-3005,,690.69
+doc_06.pdf,Purchase Order,,,,
