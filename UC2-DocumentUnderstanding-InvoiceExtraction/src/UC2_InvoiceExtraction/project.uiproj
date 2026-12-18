@@ -1,0 +1,6 @@
+{
+  "Name": "UC2_InvoiceExtraction",
+  "ProjectType": "Process",
+  "Description": "Classify and extract invoice data with Document Understanding, with human validation for low confidence fields",
+  "MainFile": "Main.xaml"
+}
